@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#f8fafc"/>
+  <rect x="18" y="18" width="364" height="564" rx="18" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="18" y="18" width="364" height="92" rx="16" fill="#eff6ff"/>
+  <text x="200" y="56" text-anchor="middle" fill="#2563eb" font-family="Arial, sans-serif" font-size="15" font-weight="bold">SCI-FI • ENGLISH</text>
+  <text x="200" y="84" text-anchor="middle" fill="#4b5563" font-family="Arial, sans-serif" font-size="13">Mood: Emotional</text>
+  <text x="200" y="275" text-anchor="middle" fill="#111827" font-family="Arial, sans-serif" font-size="28" font-weight="bold">Interstellar</text>
+  <text x="200" y="325" text-anchor="middle" fill="#b45309" font-family="Arial, sans-serif" font-size="20" font-weight="bold">★ 8.7 / 10</text>
+  <text x="200" y="535" text-anchor="middle" fill="#6b7280" font-family="Arial, sans-serif" font-size="14">Duration: 2-3 hours</text>
+</svg>

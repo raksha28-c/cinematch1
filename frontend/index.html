@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <title>CineMatch — AI Movie Discovery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginPage" class="login-page">
+    <div class="login-left">
+      <div class="brand">CINE<span>MATCH</span></div>
+      <div>
+        <p class="eyebrow">AI CINEMA DISCOVERY</p>
+        <h1>Find your next <span>favourite story.</span></h1>
+        <p>Discover films by mood, talk to your AI movie assistant and keep your personal watchlist.</p>
+      </div>
+      <small>CineMatch Discovery Studio</small>
+    </div>
+
+    <div class="login-right">
+      <form id="loginForm" class="login-box">
+        <div class="brand">CINE<span>MATCH</span></div>
+        <h2>Welcome back</h2>
+        <p class="muted">Demo sign-in for your CineMatch profile.</p>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" required placeholder="you@example.com">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" required placeholder="Enter any demo password">
+
+        <button class="primary full" type="submit">Sign in</button>
+        <p class="tiny muted">This is demo authentication, not production account security.</p>
+      </form>
+    </div>
+  </section>
+
+  <div id="mainWebsite" hidden>
+    <header class="navbar">
+      <a class="brand" href="#home">CINE<span>MATCH</span></a>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#trending">Discover</a>
+        <a href="#explore">Explore</a>
+        <a href="#quiz">Taste quiz</a>
+        <a href="#assistant">AI Assistant</a>
+        <a href="#watchlist">Watchlist</a>
+        <a href="#booking">Tickets</a>
+      </nav>
+
+      <div class="nav-right">
+        <span id="userLabel" class="tiny muted"></span>
+        <button id="themeToggle" class="ghost" type="button">☀ Light mode</button>
+        <button id="logoutBtn" class="ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR PERSONAL CINEMA COMPANION</p>
+          <h1>Every mood has a <span>movie.</span></h1>
+          <p>Explore a world of cinema, get intelligent recommendations and let CineMatch help you decide what to watch next.</p>
+
+          <div class="actions">
+            <a class="primary button-link" href="#trending">Explore movies</a>
+            <a class="secondary button-link" href="#assistant">Talk to AI assistant</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="orbit">CM</div>
+          <div class="float-chip chip-a">✦ Smart picks</div>
+          <div class="float-chip chip-b">★ Movie discovery</div>
+        </div>
+      </section>
+
+      <section id="trending" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">WHAT'S HOT</p>
+            <h2>Trending this week</h2>
+          </div>
+          <button class="secondary" id="refreshTrending" type="button">Refresh</button>
+        </div>
+        <div id="trendingResults" class="movie-grid">
+          <p class="muted">Loading trending movies…</p>
+        </div>
+      </section>
+
+      <section id="popular" class="section alt">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">CROWD FAVOURITES</p>
+            <h2>Popular movies</h2>
+          </div>
+          <button class="secondary" id="refreshPopular" type="button">Refresh</button>
+        </div>
+        <div id="popularResults" class="movie-grid">
+          <p class="muted">Loading popular movies…</p>
+        </div>
+      </section>
+
+      <section id="explore" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FIND YOUR FILM</p>
+            <h2>Explore the catalogue</h2>
+            <p class="muted">Search TMDB and browse results page by page.</p>
+          </div>
+        </div>
+
+        <form id="searchForm" class="search-row">
+          <input id="movieSearch" placeholder="Search by movie title…" required>
+          <button class="primary" type="submit">Search</button>
+        </form>
+
+        <div class="filter-row">
+          <select id="genreFilter">
+            <option value="">All genres</option>
+          </select>
+
+          <select id="languageFilter">
+            <option value="">Any language</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="kn">Kannada</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="ml">Malayalam</option>
+          </select>
+
+          <input id="yearFilter" type="number" min="1870" max="2100" placeholder="Release year">
+
+          <select id="sortFilter">
+            <option value="popularity.desc">Most popular</option>
+            <option value="vote_average.desc">Top rated</option>
+            <option value="primary_release_date.desc">Newest</option>
+          </select>
+
+          <button id="applyFilters" class="secondary" type="button">Apply filters</button>
+        </div>
+
+        <div id="searchResults" class="movie-grid"></div>
+        <div class="center">
+          <button id="loadMoreSearch" class="secondary" type="button" hidden>Load more</button>
+        </div>
+      </section>
+
+      <section id="upcoming" class="section alt">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">COMING SOON</p>
+            <h2>Upcoming releases</h2>
+          </div>
+        </div>
+        <div id="upcomingResults" class="movie-grid"></div>
+      </section>
+
+      <section id="nowPlaying" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">IN INDIAN CINEMAS</p>
+            <h2>Now playing</h2>
+            <p class="muted">TMDB's India-region now-playing catalogue.</p>
+          </div>
+        </div>
+        <div id="nowPlayingResults" class="movie-grid"></div>
+      </section>
+
+      <section id="quiz" class="section alt">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TASTE PROFILE</p>
+            <h2>Your movie taste quiz</h2>
+            <p class="muted">Choose your preferences and discover matching movies from TMDB.</p>
+          </div>
+        </div>
+
+        <form id="preferenceForm" class="panel quiz-form">
+          <label>Choose genres</label>
+          <div class="checks">
+            <label><input type="checkbox" name="genre" value="Action"> Action</label>
+            <label><input type="checkbox" name="genre" value="Comedy"> Comedy</label>
+            <label><input type="checkbox" name="genre" value="Drama"> Drama</label>
+            <label><input type="checkbox" name="genre" value="Thriller"> Thriller</label>
+            <label><input type="checkbox" name="genre" value="Romance"> Romance</label>
+            <label><input type="checkbox" name="genre" value="Horror"> Horror</label>
+            <label><input type="checkbox" name="genre" value="Science Fiction"> Sci-Fi</label>
+          </div>
+
+          <label for="quizLanguage">Language</label>
+          <select id="quizLanguage" name="language">
+            <option value="Any Language">Any Language</option>
+            <option value="English">English</option>
+            <option value="Kannada">Kannada</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Tamil">Tamil</option>
+            <option value="Telugu">Telugu</option>
+            <option value="Malayalam">Malayalam</option>
+          </select>
+
+          <label for="quizMood">Mood</label>
+          <select id="quizMood" name="mood">
+            <option value="Exciting">Exciting</option>
+            <option value="Suspense">Suspense</option>
+            <option value="Emotional">Emotional</option>
+            <option value="Feel Good">Feel Good</option>
+          </select>
+
+          <label for="quizDuration">Duration</label>
+          <select id="quizDuration" name="duration">
+            <option value="">No Preference</option>
+            <option value="Below 2 hours">Below 2 hours</option>
+            <option value="2-3 hours">2–3 hours</option>
+            <option value="Above 3 hours">Above 3 hours</option>
+          </select>
+
+          <button class="primary" type="submit">Get recommendations</button>
+        </form>
+
+        <div class="quiz-results-heading">
+          <h3>Your matching movies</h3>
+          <p class="muted">Select Details to view a movie, watch its trailer or find tickets.</p>
+        </div>
+
+        <div id="recommendationResults" class="movie-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="assistant" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">POWERED BY GEMINI</p>
+            <h2>AI Movie Assistant</h2>
+            <p class="muted">Describe your mood, favourite films, language or genre. You can also ask for ticket booking links.</p>
+          </div>
+        </div>
+
+        <div class="chat-panel">
+          <div id="chatMessages" class="chat-messages">
+            <div class="bubble assistant">Hi! I'm your CineMatch assistant. Tell me what kind of movie you're in the mood for. 🍿</div>
+          </div>
+
+          <form id="chatForm" class="chat-input">
+            <input id="chatInput" maxlength="1500" placeholder="e.g. Recommend a Kannada mystery thriller…" required>
+            <button class="primary" type="submit">Send</button>
+          </form>
+
+          <div id="chatMovieResults" class="movie-grid compact"></div>
+        </div>
+      </section>
+
+      <section id="details" class="section alt">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">MORE ABOUT THE FILM</p>
+            <h2>Movie details</h2>
+          </div>
+        </div>
+
+        <div id="detailsContent" class="details-panel">
+          <p class="muted">Select a movie to view its details and trailer.</p>
+        </div>
+
+        <h3 class="subheading">Similar movies</h3>
+        <div id="similarMovies" class="movie-grid"></div>
+      </section>
+
+      <section id="watchlist" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2>My watchlist</h2>
+          </div>
+          <button id="refreshWatchlist" class="secondary" type="button">Refresh</button>
+        </div>
+
+        <div id="watchlistResults" class="movie-grid"></div>
+
+        <h3 class="subheading">Watched history</h3>
+        <div id="watchedResults" class="movie-grid"></div>
+      </section>
+
+      <section id="forYou" class="section alt">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">LEARNED FROM YOUR TASTE</p>
+            <h2>For you</h2>
+          </div>
+          <button id="refreshForYou" class="secondary" type="button">Refresh recommendations</button>
+        </div>
+        <div id="forYouResults" class="movie-grid"></div>
+      </section>
+
+      <section id="booking" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">YOUR NEXT CINEMA NIGHT</p>
+            <h2>Find movie tickets</h2>
+            <p class="muted">Search external ticket providers for a movie and city.</p>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="panel booking-form">
+          <label for="bookingTitle">Movie title</label>
+          <input id="bookingTitle" placeholder="Movie name" required>
+
+          <label for="bookingCity">City</label>
+          <input id="bookingCity" value="Bengaluru" placeholder="e.g. Bengaluru" required>
+
+          <button class="primary" type="submit">Find booking options</button>
+        </form>
+
+        <div id="bookingResults" class="booking-results" aria-live="polite"></div>
+
+        <p class="tiny muted">CineMatch opens external searches. Showtimes, seat availability, ticket prices, reservations and payments are handled by the ticket provider.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand">CINE<span>MATCH</span></div>
+      <p>AI-powered movie discovery. Movie data provided by TMDB.</p>
+      <p class="tiny">CineMatch is not endorsed or certified by TMDB. Ticket booking is completed on external provider websites.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

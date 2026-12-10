@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#18181f"/>
+  <rect x="20" y="20" width="360" height="560" rx="16" fill="none" stroke="#d49a9f" stroke-width="2"/>
+  <text x="200" y="290" text-anchor="middle" fill="#d49a9f" font-family="Arial, sans-serif" font-size="24" font-weight="bold">CINEMATCH</text>
+  <text x="200" y="325" text-anchor="middle" fill="#a5a1a1" font-family="Arial, sans-serif" font-size="14">Poster Unavailable</text>
+</svg>
