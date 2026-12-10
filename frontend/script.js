@@ -110,7 +110,7 @@ function movieCard(movie) {
           </button>
 
           <button class="small secondary" data-action="save" data-id="${id}">
-            ＋ Watchlist
+            Add to Watchlist
           </button>
         </div>
       </div>
@@ -263,7 +263,7 @@ $("logoutBtn").addEventListener("click", () => {
 
   $("chatMessages").innerHTML = `
     <div class="bubble assistant">
-      Hi! I'm your CineMatch assistant. Tell me what kind of movie you're in the mood for. 🍿
+      Hi! I'm your CineMatch assistant. Tell me what kind of movie you're in the mood for.
     </div>
   `;
 
@@ -401,12 +401,12 @@ async function runSearch(append) {
   } else {
     const genre = $("genreFilter").value;
     const language = $("languageFilter").value;
-    const year = $("yearFilter").value;
+
     const sort = $("sortFilter").value;
 
     if (genre) params.set("genre_ids", genre);
     if (language) params.set("language", language);
-    if (year) params.set("year", year);
+
 
     params.set("sort_by", sort);
     endpoint = `/api/tmdb/discover?${params.toString()}`;
@@ -658,7 +658,7 @@ async function showTmdbDetails(id) {
 
           <div class="actions">
             <button class="primary" data-action="save" data-id="${id}">
-              ＋ Add to watchlist
+              Add to Watchlist
             </button>
 
             <button class="secondary" data-action="watched" data-id="${id}">
@@ -1226,3 +1226,4 @@ $("bookingForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   await performBookingSearch();
 });
+
