@@ -1,17 +1,22 @@
 
 import sqlite3
+import os
 from pathlib import Path
 from contextlib import contextmanager
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DB_PATH = BASE_DIR / "data" / "cinematch.db"
+
+if os.environ.get("VERCEL"):
+    DB_PATH = Path("/tmp/cinematch.db")
+else:
+    DB_PATH = BASE_DIR / "data" / "cinematch.db"
 
 
 @contextmanager
 def get_connection():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-    connection = sqlite3.connect(DB_PATH)
+    connection = sqlite3.connect(str(DB_PATH))
     connection.row_factory = sqlite3.Row
 
     try:
